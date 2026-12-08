@@ -25,6 +25,7 @@ Eight manifest keys reference seven unique ZIPs: the Apple Native ZIP supplies b
 - Apple: device iOS arm64/armv7 and macOS arm64/x86_64 Native slices present. Iris device framework and Mac Unity bundle include matching architectures. All three required Native symbols (`createAgoraRtmClient`, `getErrorReason`, `getVersion`) are present for each checked architecture.
 - Native public-header bytes match the already adapted Agora 2.3.1 header set: Android 8/8, Windows 8/8, Apple 110/110 header entries including repeated platform slices. Native runtime binaries differ between distributions; no binary equivalence or cross-brand QA is claimed.
 - The Mac Unity Iris bundle embeds an Agora Native framework. The RTM builder now clears existing frameworks correctly and installs the explicitly selected Shengwang Native. A check using the actual archives changed the embedded binary SHA from `de1412e8bff0e32dce250bdb7f677aadc274f81a1779698f61260f4f6676a0b2` to the selected Shengwang SHA `39d34a79b09c3315f425aec949def2dbe02a750003c0b323a0f64021b9062607`.
+- The replaced Mac Unity bundle loaded successfully on the local host and reported Iris 2.3.1/build 321012. No SDK engine or network login was created; this is a local loader check, not Unity Editor/device QA.
 
 ## Boundaries
 
