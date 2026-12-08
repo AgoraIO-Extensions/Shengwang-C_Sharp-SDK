@@ -57,6 +57,27 @@ class RtmDependenciesTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             from_results(values)
 
+    def test_formal_shengwang_distribution_names_and_platforms(self):
+        values = self.inputs()
+        filenames = {
+            'Android': 'RTM_JAVA_SDK_for_Android_v2.3.1.zip',
+            'Windows': 'RTM_C%2B%2B_SDK_for_Windows_v2.3.1.zip',
+            'iOS': 'RTM_OC_SDK_v2.3.1.zip',
+            'Mac': 'RTM_OC_SDK_v2.3.1.zip',
+        }
+        for item in values:
+            item['cdn'] = ['https://download.shengwang.cn/rtm2/release/' + filenames[item['platform']]]
+            item['iris_cdn'][0] = item['iris_cdn'][0].replace('2.3.1-dev.4', '2.3.1')
+        selected = from_results(values)
+        self.assertEqual(selected['NATIVE_IOS_URL'], selected['NATIVE_MAC_URL'])
+        self.assertEqual(len(selected), 8)
+        for url, platform in [(selected['NATIVE_ANDROID_URL'], 'IOS'),
+                              (selected['NATIVE_IOS_URL'], 'ANDROID'),
+                              (selected['NATIVE_WIN_URL'] + '?token=private', 'WIN'),
+                              (selected['NATIVE_WIN_URL'].replace('/rtm2/release/', '/unreviewed/'), 'WIN')]:
+            with self.assertRaises(ValueError):
+                validate_url(url, platform, False)
+
 
 if __name__ == "__main__":
     unittest.main()

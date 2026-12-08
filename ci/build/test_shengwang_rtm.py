@@ -51,6 +51,30 @@ class ShengwangRtmTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Shengwang RTM only', result.stdout)
 
+    def test_mac_bundle_drops_embedded_native_before_copying_selected_native(self):
+        script = (ROOT / 'ci/build/rtm-build.sh').read_text()
+        start = script.index('    rm -rf "$MAC_DST_PATH/$bundle_name/Contents/Frameworks/')
+        end = script.index('    delete_files "$MAC_DST_PATH"', start)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            frameworks = root / 'mac/Wrapper.bundle/Contents/Frameworks'
+            previous = frameworks / 'Shared.framework'
+            previous.mkdir(parents=True)
+            (previous / 'stale').write_text('old embedded file')
+            unused = frameworks / 'Old.framework'
+            unused.mkdir()
+            (unused / 'orphan').write_text('old embedded binary')
+            selected = root / 'native/libs/Kit.xcframework/macos-arm64_x86_64/Shared.framework'
+            selected.mkdir(parents=True)
+            (selected / 'Native').write_text('selected Shengwang Native')
+            subprocess.run(['bash', '-ec', script[start:end]], check=True,
+                           env={**os.environ, 'MAC_DST_PATH': str(root / 'mac'),
+                                'bundle_name': 'Wrapper.bundle', 'NATIVE_MAC_SRC_PATH': str(root / 'native')},
+                           capture_output=True)
+            self.assertFalse(unused.exists())
+            self.assertFalse((previous / 'stale').exists())
+            self.assertEqual((previous / 'Native').read_text(), 'selected Shengwang Native')
+
 
 if __name__ == '__main__':
     unittest.main()

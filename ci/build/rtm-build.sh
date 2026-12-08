@@ -607,7 +607,7 @@ if [ "$IRIS_MAC_URL" != "" ]; then
     rm -f "$MAC_DST_PATH/AgoraRtcWrapperUnity.bundle.meta"
     bundle_guid=$(printf '%s' "AgoraRTM/macOS/$bundle_name" | shasum -a 256 | cut -c1-32)
     sed "s/^guid:.*/guid: $bundle_guid/" "$ROOT_DIR"/Unity/Plugins/macOS/AgoraRtcWrapperUnity.bundle.meta > "$MAC_DST_PATH/$bundle_name.meta"
-    rm -rf "$MAC_DST_PATH/$bundle_name/Contents/Frameworks/*.framework"
+    rm -rf "$MAC_DST_PATH/$bundle_name/Contents/Frameworks/"*.framework
 
     #copy native
     cp -r $NATIVE_MAC_SRC_PATH/libs/*.xcframework/macos-arm64_x86_64/*.framework $MAC_DST_PATH/$bundle_name/Contents/Frameworks

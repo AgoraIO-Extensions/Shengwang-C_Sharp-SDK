@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 PLATFORMS = {"iOS": "IOS", "Android": "ANDROID", "Mac": "MAC", "macOS": "MAC", "Windows": "WIN"}
 CONFIG = Path(__file__).with_name("rtm_dependencies.json")
@@ -20,8 +20,20 @@ def validate_url(url, platform, iris):
     if "rtm" not in name.lower() or "dcg" in name.lower():
         raise ValueError("RTC or unidentified artifact supplied to RTM")
     # Distribution identity is a guard, not binary/API equivalence evidence.
-    if not iris and (parsed.hostname != 'download.shengwang.cn' or not name.startswith('Shengwang')):
-        raise ValueError('Supply reviewed Shengwang Native RTM artifacts, not Agora inputs')
+    if not iris:
+        if parsed.hostname != 'download.shengwang.cn':
+            raise ValueError('Supply reviewed Shengwang Native RTM artifacts, not Agora inputs')
+        # Native QA publishes formal Shengwang archives as RTM_*, without a brand prefix.
+        formal_native = {
+            'ANDROID': r'RTM_JAVA_SDK_for_Android_v\d+\.\d+\.\d+\.zip',
+            'WIN': r'RTM_C\+\+_SDK_for_Windows_v\d+\.\d+\.\d+\.zip',
+            'IOS': r'RTM_OC_SDK_v\d+\.\d+\.\d+\.zip',
+            'MAC': r'RTM_OC_SDK_v\d+\.\d+\.\d+\.zip',
+        }
+        if parsed.path.startswith('/rtm2/release/') and re.fullmatch(formal_native[platform], unquote(name)):
+            return url
+        if not name.startswith('Shengwang'):
+            raise ValueError('Supply reviewed Shengwang Native RTM artifacts, not Agora inputs')
     filename_platform = "Mac" if platform == "MAC" else {"IOS": "iOS", "ANDROID": "Android", "WIN": "Windows"}[platform]
     aliases = {"MAC": ("Mac", "macOS"), "WIN": ("Windows", "windows")}.get(platform, (filename_platform,))
     if not any(f"_{alias}_" in name for alias in aliases):
