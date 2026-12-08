@@ -2,14 +2,36 @@
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+SELECTOR = ROOT / 'ci/build/remove_code_by_macor.py'
 
 
 class ShengwangRtmTest(unittest.TestCase):
+    def test_unity_rtc_render_tools_are_excluded_only_without_rtc(self):
+        for rtc in ['false', 'true']:
+            with self.subTest(rtc=rtc), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                for part in ['Code/Rtc', 'Code/Rtm', 'Code/Tools', 'Resources', 'Unity/Editor']:
+                    (root / part).mkdir(parents=True)
+                for name in ['AgoraRenderTrackerMgr.cs', 'RenderTrackClock.cs', 'AgoraCallbackQueue.cs']:
+                    source = ROOT / 'Agora-C_Sharp-RTC-SDK/Code/Tools' / name
+                    shutil.copyfile(source, root / 'Code/Tools' / name)
+                    (root / 'Code/Tools' / (name + '.meta')).write_text('guid: fixture')
+                (root / 'Code/AgoraRtcSDK.asmdef').write_text('{"name":"AgoraRtcSDK"}')
+                subprocess.run([sys.executable, str(SELECTOR), str(root), rtc,
+                                'true', 'false', 'false', 'true', 'false', 'Shengwang'],
+                               check=True, capture_output=True)
+                for name in ['AgoraRenderTrackerMgr.cs', 'RenderTrackClock.cs']:
+                    self.assertEqual((root / 'Code/Tools' / name).exists(), rtc == 'true', name)
+                    self.assertEqual((root / 'Code/Tools' / (name + '.meta')).exists(), rtc == 'true', name)
+                self.assertTrue((root / 'Code/Tools/AgoraCallbackQueue.cs').exists())
+                self.assertTrue((root / 'Code/Rtm').exists())
+
     def test_branded_ios_editor_path_and_rtm_assembly(self):
         for rtc, brand in [('false', 'Shengwang'), ('false', 'Agora'), ('true', 'Shengwang')]:
             with self.subTest(rtc=rtc, brand=brand), tempfile.TemporaryDirectory() as temp:
