@@ -1,0 +1,10 @@
+{
+  "NATIVE_ANDROID_URL": "https://download.shengwang.cn/rtm2/release/RTM_JAVA_SDK_for_Android_v2.3.1.zip",
+  "NATIVE_IOS_URL": "https://download.shengwang.cn/rtm2/release/RTM_OC_SDK_v2.3.1.zip",
+  "NATIVE_MAC_URL": "https://download.shengwang.cn/rtm2/release/RTM_OC_SDK_v2.3.1.zip",
+  "NATIVE_WIN_URL": "https://download.shengwang.cn/rtm2/release/RTM_C%2B%2B_SDK_for_Windows_v2.3.1.zip",
+  "IRIS_ANDROID_URL": "https://download.agora.io/sdk/release/iris_2.3.1_RTM_Android_Video_Standalone_16K_20261111_0209_341193.zip",
+  "IRIS_IOS_URL": "https://download.agora.io/sdk/release/iris_2.3.1_RTM_iOS_Video_Standalone_20261111_0209_331039.zip",
+  "IRIS_MAC_URL": "https://download.agora.io/sdk/release/iris_2.3.1_RTM_Mac_Video_Unity_20261111_0209_321012.zip",
+  "IRIS_WIN_URL": "https://download.agora.io/sdk/release/iris_2.3.1_RTM_Windows_Video_Standalone_20261111_0209_311102.zip"
+}
