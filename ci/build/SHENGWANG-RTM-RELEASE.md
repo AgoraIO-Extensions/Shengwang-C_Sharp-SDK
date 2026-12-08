@@ -13,9 +13,12 @@ Only `RTC=false, RTM=true` dispatches to the isolated RTM builder, which require
 
 ## Dependency gate
 
-There is deliberately **no `rtm_dependencies.json` in this bootstrap change**.
-No verified four-platform Shengwang dependency set has been selected yet.
-Packaging stops before downloads/Unity instead of consuming Agora or RTC defaults.
+The bootstrap PR omitted `rtm_dependencies.json` until real dependencies were
+reviewed. The separate dependency PR adds the selected official Shengwang Native
+and shared standalone/Unity Iris set; see `SHENGWANG-RTM-DEPENDENCIES.md` for source,
+checksums, architecture/ABI checks and remaining candidate/QA boundaries.
+If the reviewed manifest is missing, packaging stops before downloads/Unity
+instead of consuming Agora or RTC defaults.
 
 After reviewing real upstream results, run `rtm.yml` with the independent RTM
 implementation branch and the actual release-result text. The workflow validates
