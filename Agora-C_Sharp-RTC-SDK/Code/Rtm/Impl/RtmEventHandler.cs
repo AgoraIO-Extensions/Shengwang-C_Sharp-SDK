@@ -53,6 +53,7 @@ namespace Agora.Rtm
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<WhereNowResult>>> whereNowResultTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<WhereNowResult>>>();
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<GetOnlineUsersResult>>> getOnlineUsersResultTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<GetOnlineUsersResult>>>();
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<GetUserChannelsResult>>> getUserChannelsTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<GetUserChannelsResult>>>();
+        private Dictionary<UInt64, TaskCompletionSource<RtmResult<GetUserOnlineStatusResult>>> getUserOnlineStatusTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<GetUserOnlineStatusResult>>>();
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<SetStateResult>>> presenceSetStateResultTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<SetStateResult>>>();
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<RemoveStateResult>>> presenceRemoveStateResultTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<RemoveStateResult>>>();
         private Dictionary<UInt64, TaskCompletionSource<RtmResult<GetStateResult>>> presenceGetStateResultTaskMap = new Dictionary<UInt64, TaskCompletionSource<RtmResult<GetStateResult>>>();
@@ -235,6 +236,11 @@ namespace Agora.Rtm
             getUserChannelsTaskMap.Add(requestId, task);
         }
 
+        public void PutGetUserOnlineStatusResultTask(UInt64 requestId, TaskCompletionSource<RtmResult<GetUserOnlineStatusResult>> task)
+        {
+            getUserOnlineStatusTaskMap.Add(requestId, task);
+        }
+
         public void PutPresenceSetStateResultTask(UInt64 requestId, TaskCompletionSource<RtmResult<SetStateResult>> task)
         {
             presenceSetStateResultTaskMap.Add(requestId, task);
@@ -295,6 +301,11 @@ namespace Agora.Rtm
         public override void OnTokenPrivilegeWillExpire(string channelName)
         {
             rtmClient.InvokeOnTokenPrivilegeWillExpire(channelName);
+        }
+
+        public override void OnTokenEvent(TokenEvent @event)
+        {
+            rtmClient.InvokeOnTokenEvent(@event);
         }
 
         public override void OnJoinResult(UInt64 requestId, string channelName, string userId, RTM_ERROR_CODE errorCode)
@@ -1115,6 +1126,30 @@ namespace Agora.Rtm
             else
             {
                 AgoraLog.LogWarning("OnGetUserChannelsResult unrecorded requestId: " + requestId);
+            }
+        }
+
+        public override void OnGetUserOnlineStatusResult(ulong requestId, UserOnlineStatus onlineStatus, RTM_ERROR_CODE errorCode)
+        {
+            if (getUserOnlineStatusTaskMap.ContainsKey(requestId))
+            {
+                GetUserOnlineStatusResult result = new GetUserOnlineStatusResult();
+                result.Status = onlineStatus;
+
+                RtmStatus status = Tools.GenerateStatus((int)errorCode, RtmOperation.RTMGetUserOnlineStatusOperation, this.rtmClient.GetInternalRtmClient());
+
+                RtmResult<GetUserOnlineStatusResult> rtmResult = new RtmResult<GetUserOnlineStatusResult>();
+                rtmResult.Status = status;
+                rtmResult.Response = result;
+
+                var task = getUserOnlineStatusTaskMap[requestId];
+                task.SetResult(rtmResult);
+
+                getUserOnlineStatusTaskMap.Remove(requestId);
+            }
+            else
+            {
+                AgoraLog.LogWarning("OnGetUserOnlineStatusResult unrecorded requestId: " + requestId);
             }
         }
 

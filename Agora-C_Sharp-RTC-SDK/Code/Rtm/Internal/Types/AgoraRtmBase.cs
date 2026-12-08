@@ -105,7 +105,6 @@ namespace Agora.Rtm.Internal
 
         public Metadata()
         {
-
         }
 
         public Metadata(Agora.Rtm.Metadata metadata)

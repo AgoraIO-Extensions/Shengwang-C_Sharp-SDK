@@ -189,7 +189,12 @@ if RTC == 'false':
     os.mkdir(os.path.join(ROOT, 'Resources'))
 
 if RTC == 'false':
-    replace_key_word_in_path(os.path.join(ROOT,'Unity/Editor'), 'Agora-RTC-Plugin/Agora-Unity-RTC-SDK/Plugins/iOS','Agora-RTM-Plugin/Agora-Unity-RTM-SDK/Plugins/iOS')
+    brand = sys.argv[8] if len(sys.argv) > 8 else 'Agora'
+    if brand not in ('Agora', 'Shengwang'):
+        raise ValueError('Unknown Unity package brand')
+    replace_key_word_in_path(os.path.join(ROOT,'Unity/Editor'),
+                             'Agora-RTC-Plugin/Agora-Unity-RTC-SDK/Plugins/iOS',
+                             f'{brand}-RTM-Plugin/{brand}-Unity-RTM-SDK/Plugins/iOS')
 
 
 # asmdef

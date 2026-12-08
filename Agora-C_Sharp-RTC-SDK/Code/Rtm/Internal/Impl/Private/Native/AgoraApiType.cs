@@ -88,6 +88,9 @@
         public const string FUNC_RTMPRESENCE_GETSTATE = "RtmPresence_getState_4ffa44d";
         public const string FUNC_RTMPRESENCE_GETONLINEUSERS = "RtmPresence_getOnlineUsers_ce2d8e8";
         public const string FUNC_RTMPRESENCE_GETUSERCHANNELS = "RtmPresence_getUserChannels_1fa04dd";
+        public const string FUNC_RTMPRESENCE_GETUSERONLINESTATUS = "RtmPresence_getUserOnlineStatus_1fa04dd";
+        public const string FUNC_RTMEVENTHANDLER_ONGETUSERONLINESTATUSRESULT = "RtmEventHandler_onGetUserOnlineStatusResult_eb2c395";
+        public const string FUNC_RTMEVENTHANDLER_ONTOKENEVENT = "RtmEventHandler_onTokenEvent_ec6a1f1";
         /// IRtmPresence
         /// IRtmStorage
         public const string FUNC_RTMSTORAGE_SETCHANNELMETADATA = "RtmStorage_setChannelMetadata_55e6d00";

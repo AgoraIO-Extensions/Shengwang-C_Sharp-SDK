@@ -61,28 +61,28 @@ namespace Agora.Rtm.Internal
                         messageList[i] = messageListInternal[i].GenerateHistoryMessage();
                     }
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
-                    CallbackObject._CallbackQueue.EnQueue(() =>
-                                                          {
+                CallbackObject._CallbackQueue.EnQueue(() =>
+                                                      {
 #endif
                     if (rtmEventHandler == null)
                         return;
                     rtmEventHandler.OnGetHistoryMessagesResult(requestId, messageList, count, newStart, errorCode);
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
-                                                          });
+                                                      });
 #endif
                     break;
                 case AgoraApiType.FUNC_RTMEVENTHANDLER_ONMESSAGEEVENT:
                     Internal.MessageEvent messageEventInternal = AgoraJson.JsonToStruct<Internal.MessageEvent>(jsonData, "event");
                     Rtm.MessageEvent messageEvent = messageEventInternal.GenerateMessageEvent();
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
-                    CallbackObject._CallbackQueue.EnQueue(() =>
-                                                          {
+                CallbackObject._CallbackQueue.EnQueue(() =>
+                                                      {
 #endif
                     if (rtmEventHandler == null)
                         return;
                     rtmEventHandler.OnMessageEvent(messageEvent);
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
-                                                          });
+                                                      });
 #endif
                     break;
 
@@ -313,6 +313,19 @@ namespace Agora.Rtm.Internal
                         (RTM_CONNECTION_CHANGE_REASON)AgoraJson.GetData<int>(jsonData, "reason"));
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
                                                           });
+#endif
+                    break;
+
+                case AgoraApiType.FUNC_RTMEVENTHANDLER_ONTOKENEVENT:
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                    CallbackObject._CallbackQueue.EnQueue(() =>
+                    {
+#endif
+                    if (rtmEventHandler == null)
+                        return;
+                    rtmEventHandler.OnTokenEvent(AgoraJson.JsonToStruct<TokenEvent>(jsonData, "event"));
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                    });
 #endif
                     break;
 
@@ -765,6 +778,22 @@ namespace Agora.Rtm.Internal
                         (UInt64)AgoraJson.GetData<UInt64>(jsonData, "requestId"),
                         AgoraJson.JsonToStructArray<ChannelInfo>(jsonData, "channels"),
                         (UInt64)AgoraJson.GetData<UInt64>(jsonData, "count"),
+                        (RTM_ERROR_CODE)AgoraJson.GetData<int>(jsonData, "errorCode"));
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                                                          });
+#endif
+                    break;
+
+                case AgoraApiType.FUNC_RTMEVENTHANDLER_ONGETUSERONLINESTATUSRESULT:
+#if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
+                    CallbackObject._CallbackQueue.EnQueue(() =>
+                                                          {
+#endif
+                    if (rtmEventHandler == null)
+                        return;
+                    rtmEventHandler.OnGetUserOnlineStatusResult(
+                        (UInt64)AgoraJson.GetData<UInt64>(jsonData, "requestId"),
+                        (int)AgoraJson.GetData<int>(jsonData, "errorCode") == 0 ? AgoraJson.JsonToStruct<UserOnlineStatus>(jsonData, "status") : null,
                         (RTM_ERROR_CODE)AgoraJson.GetData<int>(jsonData, "errorCode"));
 #if UNITY_EDITOR_WIN || UNITY_EDITOR_OSX || UNITY_STANDALONE_WIN || UNITY_STANDALONE_OSX || UNITY_IOS || UNITY_ANDROID || UNITY_VISIONOS
                                                           });

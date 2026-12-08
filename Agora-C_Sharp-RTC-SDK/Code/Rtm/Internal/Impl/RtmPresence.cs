@@ -86,5 +86,14 @@ namespace Agora.Rtm.Internal
             }
             return _rtmPresenceImpl.GetUserChannels(userId, ref requestId);
         }
+
+        public override int GetUserOnlineStatus(string userId, ref ulong requestId)
+        {
+            if (_rtmPresenceImpl == null)
+            {
+                return ErrorCode;
+            }
+            return _rtmPresenceImpl.GetUserOnlineStatus(userId, ref requestId);
+        }
     }
 }

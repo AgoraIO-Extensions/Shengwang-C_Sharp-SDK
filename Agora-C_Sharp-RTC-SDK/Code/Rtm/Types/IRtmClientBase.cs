@@ -117,6 +117,15 @@ namespace Agora.Rtm
         /// </summary>
         ///
         public RtmPrivateConfig privateConfig;
+
+        /// <summary>Reconnection timeout in seconds. Zero keeps retrying (SDK default).</summary>
+        public UInt32 reconnectTimeout;
+
+        /// <summary>Connect using the SDK's ISP policy. Default is false.</summary>
+        public bool ispPolicyEnabled;
+
+        /// <summary>Optional JSON parameters passed through to Native RTM.</summary>
+        public string parameters;
     };
 
     [Flags]
@@ -437,6 +446,9 @@ namespace Agora.Rtm
         /// </summary>
         ///
         public UInt64 timestamp;
+
+        /// <summary>Total channel occupancy reported by RTM presence events.</summary>
+        public UInt64 totalOccupancy;
     };
 
     public class TopicEvent

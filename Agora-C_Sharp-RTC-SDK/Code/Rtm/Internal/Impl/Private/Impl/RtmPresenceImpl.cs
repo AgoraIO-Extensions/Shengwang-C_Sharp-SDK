@@ -212,5 +212,26 @@ namespace Agora.Rtm.Internal
 
             return nRet;
         }
+
+        public int GetUserOnlineStatus(string userId, ref UInt64 requestId)
+        {
+            _param.Clear();
+            _param.Add("userId", userId);
+
+            var json = AgoraJson.ToJson(_param);
+
+            var nRet = AgoraRtmNative.CallIrisRtmApiWithArgs(_irisApiRtmEngine, AgoraApiType.FUNC_RTMPRESENCE_GETUSERONLINESTATUS, json, (UInt32)json.Length, IntPtr.Zero, 0, ref _apiParam);
+
+            if (nRet == 0)
+            {
+                requestId = (UInt64)AgoraJson.GetData<UInt64>(_apiParam.Result, "requestId");
+            }
+            else
+            {
+                requestId = 0;
+            }
+
+            return nRet;
+        }
     }
 }

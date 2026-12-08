@@ -31,6 +31,9 @@ namespace Agora.Rtm.Internal
             this.proxyConfig = config.proxyConfig;
             this.encryptionConfig = config.encryptionConfig;
             this.privateConfig = config.privateConfig;
+            this.reconnectTimeout = config.reconnectTimeout;
+            this.ispPolicyEnabled = config.ispPolicyEnabled;
+            this.parameters = config.parameters;
         }
 
         public void setEventHandler(IRtmEventHandler eventHandler)
@@ -68,6 +71,10 @@ namespace Agora.Rtm.Internal
         public RtmEncryptionConfig encryptionConfig;
 
         public RtmPrivateConfig privateConfig;
+
+        public UInt32 reconnectTimeout;
+        public bool ispPolicyEnabled;
+        public string parameters;
     };
 
     public class IntervalInfo
@@ -88,9 +95,9 @@ namespace Agora.Rtm.Internal
         public Rtm.IntervalInfo GenerateIntervalInfo()
         {
             Rtm.IntervalInfo intervalInfo = new Rtm.IntervalInfo();
-            intervalInfo.joinUserList = this.joinUserList.users;
-            intervalInfo.leaveUserList = this.leaveUserList.users;
-            intervalInfo.timeoutUserList = this.timeoutUserList.users;
+            intervalInfo.joinUserList = this.joinUserList == null ? new string[0] : this.joinUserList.users;
+            intervalInfo.leaveUserList = this.leaveUserList == null ? new string[0] : this.leaveUserList.users;
+            intervalInfo.timeoutUserList = this.timeoutUserList == null ? new string[0] : this.timeoutUserList.users;
             intervalInfo.userStateList = this.userStateList;
             return intervalInfo;
         }
@@ -124,6 +131,8 @@ namespace Agora.Rtm.Internal
 
         public UInt64 timestamp;
 
+        public UInt64 totalOccupancy;
+
         public Rtm.PresenceEvent GeneratePresenceEvent()
         {
             Rtm.PresenceEvent presenceEvent = new Rtm.PresenceEvent();
@@ -135,6 +144,7 @@ namespace Agora.Rtm.Internal
             presenceEvent.interval = this.interval.GenerateIntervalInfo();
             presenceEvent.snapshot = this.snapshot;
             presenceEvent.timestamp = this.timestamp;
+            presenceEvent.totalOccupancy = this.totalOccupancy;
             return presenceEvent;
         }
     };
