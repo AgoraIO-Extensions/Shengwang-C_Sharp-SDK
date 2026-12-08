@@ -165,6 +165,15 @@ def replace_key_word_in_file(file, key_word, replace_word):
 if RTC == 'false' and os.path.isdir(os.path.join(ROOT, "Code/Rtc")):
     shutil.rmtree(os.path.join(ROOT, "Code/Rtc"))
 
+# These shared-folder files are RTC rendering helpers, enabled by Unity symbols
+# even after AGORA_RTC is removed. They must not enter the pure RTM package.
+if RTC == 'false':
+    for name in ('AgoraRenderTrackerMgr.cs', 'RenderTrackClock.cs'):
+        path = os.path.join(ROOT, 'Code/Tools', name)
+        for candidate in (path, path + '.meta'):
+            if os.path.isfile(candidate):
+                os.remove(candidate)
+
 # remove rtm code without rtm
 if RTM == 'false' and os.path.isdir(os.path.join(ROOT, "Code/Rtm")):
     shutil.rmtree(os.path.join(ROOT, "Code/Rtm"))
