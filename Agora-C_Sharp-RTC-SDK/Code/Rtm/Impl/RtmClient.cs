@@ -13,6 +13,7 @@ namespace Agora.Rtm
         public event OnStorageEventHandler OnStorageEvent;
         public event OnConnectionStateChangedHandler OnConnectionStateChanged;
         public event OnTokenPrivilegeWillExpireHandler OnTokenPrivilegeWillExpire;
+        public event OnTokenEventHandler OnTokenEvent;
 
         private Internal.IRtmClient _internalRtmClient;
         private RtmEventHandler _rtmEventHandler;
@@ -121,6 +122,12 @@ namespace Agora.Rtm
             {
                 this.OnTokenPrivilegeWillExpire.Invoke(channelName);
             }
+        }
+
+        internal void InvokeOnTokenEvent(TokenEvent @event)
+        {
+            if (this.OnTokenEvent != null)
+                this.OnTokenEvent.Invoke(@event);
         }
 
         public IStreamChannel CreateStreamChannel(string channelName, ref int errorCode)

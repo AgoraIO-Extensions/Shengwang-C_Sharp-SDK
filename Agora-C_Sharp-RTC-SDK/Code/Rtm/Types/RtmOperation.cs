@@ -32,6 +32,8 @@ namespace Agora.Rtm
         public static readonly string RTMWhereNowOperation = "RTMWhereNowOperation";
         public static readonly string RTMGetOnlineUsersOperation = "RTMGetOnlineUsersOperation";
         public static readonly string RTMGetUserChannelsOperation = "RTMGetUserChannelsOperation";
+
+        public static readonly string RTMGetUserOnlineStatusOperation = "RTMGetUserOnlineStatusOperation";
         public static readonly string RTMSetStateOperation = "RTMSetStateOperation";
         public static readonly string RTMRemoveStateOperation = "RTMRemoveStateOperation";
         public static readonly string RTMGetStateOperation = "RTMGetStateOperation";

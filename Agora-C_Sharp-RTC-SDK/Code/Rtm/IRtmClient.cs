@@ -76,6 +76,7 @@ namespace Agora.Rtm
     /// <param name="channelName"> The name of the channel.</param>
     ///
     public delegate void OnTokenPrivilegeWillExpireHandler(string channelName);
+    public delegate void OnTokenEventHandler(TokenEvent @event);
 
     ///
     /// <summary>
@@ -144,6 +145,7 @@ namespace Agora.Rtm
         /// </summary>
         ///
         event OnTokenPrivilegeWillExpireHandler OnTokenPrivilegeWillExpire;
+        event OnTokenEventHandler OnTokenEvent;
 
         ///
         /// <summary>
@@ -229,7 +231,7 @@ namespace Agora.Rtm
         /// </summary>
         ///
         /// <returns>
-        /// 
+        ///
         /// - return NULL if error occurred
         /// </returns>
         ///

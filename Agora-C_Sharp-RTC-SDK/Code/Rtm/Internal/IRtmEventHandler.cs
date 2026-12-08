@@ -37,6 +37,7 @@ namespace Agora.Rtm.Internal
         public virtual void OnConnectionStateChanged(string channelName, RTM_CONNECTION_STATE state, RTM_CONNECTION_CHANGE_REASON reason) { }
 
         public virtual void OnTokenPrivilegeWillExpire(string channelName) { }
+        public virtual void OnTokenEvent(TokenEvent @event) { }
 
         public virtual void OnSubscribeResult(UInt64 requestId, string channelName, RTM_ERROR_CODE errorCode) { }
 
@@ -103,6 +104,8 @@ namespace Agora.Rtm.Internal
         public virtual void OnGetOnlineUsersResult(UInt64 requestId, UserState[] userStateList, UInt64 count, string nextPage, RTM_ERROR_CODE errorCode) { }
 
         public virtual void OnGetUserChannelsResult(UInt64 requestId, ChannelInfo[] channels, UInt64 count, RTM_ERROR_CODE errorCode) { }
+
+        public virtual void OnGetUserOnlineStatusResult(UInt64 requestId, UserOnlineStatus status, RTM_ERROR_CODE errorCode) { }
 
         public virtual void OnPresenceSetStateResult(UInt64 requestId, RTM_ERROR_CODE errorCode) { }
 

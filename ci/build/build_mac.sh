@@ -69,6 +69,11 @@
 # ========== Guidelines End=============
 # --------------------------------------------------------------------------------------------------------------------------
 
+# Pure RTM has an isolated, reviewed dependency manifest and export path.
+if [ "${RTC:-}" = "false" ] && [ "${RTM:-}" = "true" ]; then
+    exec bash ./ci/build/rtm-build.sh
+fi
+
 set -ex
 
 ###############################################

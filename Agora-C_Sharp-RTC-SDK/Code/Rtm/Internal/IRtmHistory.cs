@@ -7,4 +7,3 @@ namespace Agora.Rtm.Internal
             GetHistoryMessagesOptions options, ref UInt64 requestId);
     }
 }
-
